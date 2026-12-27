@@ -1,0 +1,47 @@
+.bar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-4) var(--sp-3); flex: none; }
+.line {
+  position: relative; flex: 1; min-width: 240px; height: var(--h-lg); display: flex; align-items: stretch;
+  border: 1px solid var(--control-border-strong); border-radius: var(--r-sm); background: var(--surface);
+  transition: border-color var(--d-hover) var(--ease);
+}
+.line:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.invalid { border-color: var(--danger); }
+.invalid:focus-within { outline-color: var(--danger); }
+.method { position: relative; display: flex; align-items: center; flex: none; border-right: 1px solid var(--border); }
+.methodInput {
+  width: 84px; height: 100%; border: 0; background: transparent; padding: 0 0 0 var(--sp-4);
+  font: 700 var(--fs-sm) var(--font-mono); text-transform: uppercase;
+}
+.methodInput:focus-visible { outline: none; }
+.methodCaret { height: 100%; width: 24px; border: 0; background: transparent; color: var(--text-3); padding: 0; display: grid; place-items: center; }
+.methodCaret:hover { color: var(--text); }
+.methodCaret svg { width: 14px; height: 14px; }
+.methodItem { font: 700 var(--fs-sm) var(--font-mono); }
+.urlWrap { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+.urlInput, .mirror {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; padding: 0 var(--sp-4);
+  font: var(--fs-code) / calc(var(--h-lg) - 2px) var(--font-mono); white-space: pre; letter-spacing: 0;
+}
+.urlInput { background: transparent; color: transparent; caret-color: var(--text); z-index: 1; }
+.urlInput::placeholder { color: var(--text-3); }
+.urlInput::selection { background: var(--selection); color: transparent; }
+.urlInput:focus-visible { outline: none; }
+.mirror { overflow: hidden; color: var(--text); pointer-events: none; }
+.query { color: var(--text-2); }
+.alias {
+  align-self: center; flex: none; margin-right: var(--sp-2); padding: 0 var(--sp-2); height: 20px; display: inline-flex; align-items: center;
+  border-radius: var(--r-xs); background: var(--sunken); color: var(--text-2); font-size: 11px; white-space: nowrap;
+}
+.error {
+  /* Inside the URL bar on the right: nothing below it is covered or moved. */
+  flex: 0 1 auto; min-width: 0; max-width: 45%; align-self: center; display: inline-flex; align-items: center; gap: var(--sp-1);
+  padding: 0 var(--sp-3) 0 var(--sp-2); color: var(--danger); font-size: var(--fs-sm); line-height: var(--lh-sm); white-space: nowrap;
+  animation: var(--kf-fade-in) var(--d-pop-in) var(--ease);
+}
+.error svg { width: 14px; height: 14px; flex: none; }
+.errorText { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.send { width: 88px; }
+.cancel { background: var(--surface); color: var(--danger); border-color: var(--danger); transition: background-color var(--d-send) var(--ease), color var(--d-send) var(--ease), border-color var(--d-send) var(--ease); }
+.cancel:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 8%, var(--surface)); border-color: var(--danger); }
+.save { flex: none; }
+@container reqpane (max-width: 620px) { .saveLabel { display: none; } }

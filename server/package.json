@@ -1,0 +1,21 @@
+{
+  "name": "reqlab-server",
+  "version": "0.2.0",
+  "private": true,
+  "description": "reqlab backend: HTTP proxy, JSON API and SQLite persistence",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.ts",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/index.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  }
+}

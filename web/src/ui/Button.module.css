@@ -1,0 +1,29 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  height: var(--h-md); padding: 0 var(--sp-4); border-radius: var(--r-sm);
+  border: 1px solid var(--control-border); background: var(--surface); color: var(--text);
+  font-weight: 500; white-space: nowrap; flex: none; user-select: none;
+  transition: background-color var(--d-hover) var(--ease), border-color var(--d-hover) var(--ease), color var(--d-hover) var(--ease);
+}
+.btn:hover:not(:disabled) { background: var(--hover); border-color: var(--control-border-strong); }
+.btn:active:not(:disabled) { background: var(--pressed); }
+.btn:disabled { opacity: 0.5; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.sm { height: var(--h-sm); padding: 0 var(--sp-3); font-size: var(--fs-sm); }
+.sm svg { width: 14px; height: 14px; }
+.lg { height: var(--h-lg); padding: 0 var(--sp-4); }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.primary:active:not(:disabled) { background: var(--accent-active); border-color: var(--accent-active); }
+.ghost { border-color: transparent; background: transparent; }
+.ghost:hover:not(:disabled) { border-color: transparent; }
+.danger { color: var(--danger); }
+.dangerSolid { background: var(--danger); border-color: var(--danger); color: var(--on-danger); font-weight: 600; }
+.dangerSolid:hover:not(:disabled) { background: var(--danger-hover); border-color: var(--danger-hover); }
+.icon { padding: 0; width: var(--h-md); color: var(--text-2); border-color: transparent; background: transparent; }
+.icon.sm { width: var(--h-sm); }
+.icon.lg { width: var(--h-lg); }
+.icon:hover:not(:disabled) { color: var(--text); border-color: transparent; }
+.icon.on { color: var(--accent-text); background: var(--accent-subtle); }
+.icon.bordered { border-color: var(--control-border); background: var(--surface); }
+.icon.bordered:hover:not(:disabled) { border-color: var(--control-border-strong); }

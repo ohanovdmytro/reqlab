@@ -1,0 +1,16 @@
+.bar {
+  height: var(--h-topbar); flex: none; display: flex; align-items: center; gap: var(--sp-2);
+  padding: 0 var(--sp-3) 0 var(--sp-4); background: var(--surface);
+  /* The divider is drawn inside the 44 px box, so even-height controls centre on whole pixels. */
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+.brand { display: flex; align-items: center; gap: var(--sp-3); font-weight: 700; font-size: var(--fs-title); letter-spacing: -0.01em; margin-right: var(--sp-3); }
+.mark { width: 20px; height: 20px; border-radius: 6px; background: var(--accent); display: grid; place-items: center; }
+.mark svg { width: 12px; height: 12px; stroke: var(--on-accent); stroke-width: 2; fill: none; stroke-linecap: round; }
+.sep { width: 1px; height: 20px; background: var(--border); margin: 0 var(--sp-1); flex: none; }
+.grow { flex: 1; }
+.mode { gap: var(--sp-2); color: var(--text-2); }
+.dotOk, .dotWarn { width: 8px; height: 8px; border-radius: 50%; background: var(--s-2xx); flex: none; }
+.dotWarn { background: var(--warn); }
+.unavailable { opacity: 0.45; cursor: not-allowed; }
+.unavailable:hover:not(:disabled) { background: transparent; color: var(--text-2); }

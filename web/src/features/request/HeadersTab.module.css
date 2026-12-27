@@ -1,0 +1,4 @@
+.head { display: flex; align-items: center; gap: var(--sp-3); height: var(--h-sm); flex: none; }
+.help { color: var(--text-2); font-size: var(--fs-sm); }
+.toggle { margin-left: auto; }
+.bulk { flex: 1; min-height: 120px; }

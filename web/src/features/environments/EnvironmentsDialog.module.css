@@ -1,0 +1,13 @@
+.layout { display: flex; gap: var(--sp-5); min-height: 360px; }
+.list { width: 200px; flex: none; display: flex; flex-direction: column; gap: var(--sp-0); padding-right: var(--sp-4); border-right: 1px solid var(--border); }
+.add { margin-bottom: var(--sp-3); justify-content: flex-start; }
+.item { display: flex; align-items: center; gap: var(--sp-2); height: var(--h-md); padding: 0 var(--sp-3); border: 0; border-radius: var(--r-sm); background: transparent; text-align: left; color: var(--text); }
+.item:hover { background: var(--hover); }
+.selected, .selected:hover { background: var(--accent-subtle); }
+.itemName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { flex: none; font-size: 11px; color: var(--accent-text); font-weight: 600; }
+.empty { margin: var(--sp-3) 0 0; color: var(--text-2); font-size: var(--fs-sm); }
+.editor { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-4); }
+.head { display: flex; align-items: center; gap: var(--sp-2); }
+.name { flex: 1; }
+.note { margin: 0; color: var(--text-2); font-size: var(--fs-sm); line-height: var(--lh-sm); }

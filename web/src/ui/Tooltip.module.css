@@ -1,0 +1,12 @@
+.tip {
+  z-index: 400; display: flex; align-items: center; gap: var(--sp-3);
+  background: var(--toast-bg); color: var(--toast-fg); font-size: var(--fs-sm); line-height: var(--lh-sm);
+  padding: var(--sp-1) var(--sp-3); border-radius: var(--r-sm); box-shadow: var(--shadow-pop); max-width: 360px;
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+  animation: var(--kf-pop-in) var(--d-pop-in) var(--ease);
+}
+.tip[data-state='closed'] { animation: var(--kf-pop-out) var(--d-pop-out) var(--ease-exit); }
+.kbd { font: 11px var(--font-mono); opacity: 0.75; }
+/* One tooltip at a time: when the next one opens (keyboard/pointer moving on), the outgoing one
+   disappears at once instead of fading out on top of it. */
+:global(body:has([data-tooltip][data-state$='-open'])) .tip[data-state='closed'] { display: none; }

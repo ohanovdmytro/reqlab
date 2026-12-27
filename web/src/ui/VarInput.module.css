@@ -1,0 +1,2 @@
+.hasVar { color: var(--syn-var); }
+.missing { color: var(--danger); text-decoration: underline wavy var(--danger); text-decoration-thickness: 1px; text-underline-offset: 4px; }

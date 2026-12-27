@@ -1,0 +1,8 @@
+.grid { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--sp-4) var(--sp-4); align-items: start; max-width: 560px; }
+.label { color: var(--text-2); line-height: var(--h-md); }
+.control { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.control > input, .control > button { width: 100%; }
+.hint { color: var(--text-2); font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.note { margin: 0; color: var(--text-2); font-size: var(--fs-sm); line-height: var(--lh-sm); max-width: 720px; }
+.warn { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); max-width: 720px; }
+.section { margin: 0; }

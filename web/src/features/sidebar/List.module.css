@@ -1,0 +1,45 @@
+.list { display: flex; flex-direction: column; gap: var(--sp-0); outline: none; }
+.group { padding: var(--sp-4) var(--sp-3) var(--sp-1); }
+.row {
+  --meta-w: 68px;
+  position: relative; display: flex; align-items: center; gap: var(--sp-3); height: var(--h-md); padding: 0 var(--sp-3);
+  border-radius: var(--r-sm); cursor: pointer; user-select: none; color: var(--text); min-width: 0;
+  transition: background-color var(--d-hover) var(--ease);
+}
+.row:hover { background: var(--hover); }
+.row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--focus); }
+.active { background: var(--accent-subtle); }
+.active:hover { background: var(--accent-subtle); }
+.method { flex: none; width: 42px; font: 700 10.5px/1 var(--font-mono); letter-spacing: 0.02em; }
+.main { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--sp-2); overflow: hidden; }
+.path { flex: 0 1 auto; min-width: 48px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--fs-sm) var(--font-mono); }
+.host { flex: 0 20 auto; max-width: 45%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font-size: 11px; }
+/* Fixed width so the hover actions can cover it exactly (12 px: faint text is never smaller). */
+.meta { flex: none; width: var(--meta-w); display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); font: var(--fs-sm) var(--font-mono); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.st2 { color: var(--s-2xx); } .st3 { color: var(--s-3xx); } .st4 { color: var(--s-4xx); } .st5 { color: var(--s-5xx); }
+.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Row actions overlay the right edge (metadata never moves; finding 14). */
+.actions {
+  position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: center; gap: 0; padding: 0 var(--sp-1) 0 var(--sp-6);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0; opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--surface) 22px);
+  transition: opacity var(--d-hover) var(--ease);
+}
+.row:hover .actions, .row:focus-within .actions, .row:focus-visible .actions { opacity: 1; pointer-events: auto; }
+.active .actions { background: linear-gradient(90deg, transparent, var(--accent-subtle) 22px); }
+.colHead { font-weight: 600; }
+.chev { width: 14px; height: 14px; color: var(--text-3); flex: none; transition: transform var(--d-indicator) var(--ease); }
+.chevClosed { transform: rotate(-90deg); }
+.folder { width: 16px; height: 16px; color: var(--text-3); flex: none; }
+.count { flex: none; font: 11px var(--font-mono); color: var(--text-3); }
+.nested { padding-left: 32px; }
+.emptyRow { padding-left: 32px; height: var(--h-md); display: flex; align-items: center; color: var(--text-3); font-size: var(--fs-sm); }
+.empty { padding: var(--sp-6) var(--sp-4); color: var(--text-2); text-align: center; font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.more { height: var(--h-md); display: flex; align-items: center; justify-content: center; color: var(--text-3); font-size: var(--fs-sm); }
+/* History rows: an opaque panel (row colour) over status + time, fading in over the URL. */
+.histActions {
+  width: calc(var(--meta-w) + var(--sp-3) + 20px); justify-content: flex-end; padding-left: 0;
+  background: linear-gradient(var(--hover), var(--hover)), var(--surface);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px); mask-image: linear-gradient(90deg, transparent, #000 20px);
+}
+.active .histActions { background: var(--accent-subtle); }

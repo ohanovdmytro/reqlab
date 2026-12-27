@@ -1,0 +1,10 @@
+.chip {
+  display: inline-flex; align-items: center; gap: var(--sp-1); height: var(--h-sm); padding: 0 var(--sp-3); border-radius: var(--r-pill);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent); background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger); font-size: var(--fs-sm); font-weight: 500; white-space: nowrap;
+}
+.chip svg { width: 14px; height: 14px; }
+.pop { display: flex; flex-direction: column; gap: var(--sp-3); align-items: flex-start; }
+.head { color: var(--text-2); font-size: var(--fs-sm); }
+.names { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.name { font: var(--fs-sm) var(--font-mono); color: var(--danger); background: var(--sunken); padding: 0 var(--sp-2); border-radius: var(--r-xs); }

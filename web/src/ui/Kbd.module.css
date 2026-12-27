@@ -1,0 +1,5 @@
+.kbd {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 var(--sp-2); border-radius: var(--r-xs);
+  font: 11px/1 var(--font-mono); color: var(--text-2); background: var(--sunken);
+  border: 1px solid var(--border); border-bottom-width: 2px; white-space: nowrap;
+}

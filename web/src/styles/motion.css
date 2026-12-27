@@ -1,0 +1,35 @@
+/* Keyframe names are exposed as custom properties so CSS Modules don't scope them. */
+:root { --kf-pop-in: pop-in; --kf-pop-out: pop-out; --kf-fade-in: fade-in; --kf-fade-out: fade-out; --kf-dialog-in: dialog-in; --kf-dialog-out: dialog-out; --kf-toast-in: toast-in; --kf-toast-out: toast-out; --kf-spin: spin; --kf-indeterminate: indeterminate; --kf-shimmer: shimmer; --kf-pulse: pulse; }
+/* Shared keyframes + reduced-motion overrides (REVIEW.md §3). */
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes pop-out { from { opacity: 1; } to { opacity: 0; transform: translateY(-2px); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dialog-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes dialog-out { from { opacity: 1; transform: translate(-50%, -50%); } to { opacity: 0; transform: translate(-50%, -50%) scale(0.98); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { from { opacity: 1; } to { opacity: 0; transform: translateY(4px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes indeterminate { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* Theme change: 150 ms colour cross-fade on root surfaces only (enabled briefly by the theme hook). */
+html.theme-fade body,
+html.theme-fade .surface-fade {
+  transition: background-color var(--d-theme) var(--ease), color var(--d-theme) var(--ease), border-color var(--d-theme) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-hover: 0ms; --d-pop-in: 80ms; --d-pop-out: 60ms; --d-modal-in: 80ms; --d-modal-out: 60ms;
+    --d-toast-in: 80ms; --d-toast-out: 60ms; --d-indicator: 0ms; --d-collapse: 0ms; --d-theme: 0ms; --d-send: 0ms;
+  }
+  /* Opacity fades only: drop transforms from the entrance and exit keyframes. */
+  @keyframes pop-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dialog-in { from { opacity: 0; transform: translate(-50%, -50%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+  @keyframes dialog-out { from { opacity: 1; transform: translate(-50%, -50%); } to { opacity: 0; transform: translate(-50%, -50%); } }
+  @keyframes toast-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes toast-out { from { opacity: 1; } to { opacity: 0; } }
+}

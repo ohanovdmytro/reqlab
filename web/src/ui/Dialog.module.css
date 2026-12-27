@@ -1,0 +1,24 @@
+.overlay { position: fixed; inset: 0; z-index: 200; background: var(--overlay); animation: var(--kf-fade-in) var(--d-modal-in) var(--ease); }
+.overlay[data-state='closed'] { animation: var(--kf-fade-out) var(--d-modal-out) var(--ease-exit); }
+.dialog {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 201;
+  width: 480px; max-width: calc(100vw - 32px); max-height: min(85vh, 860px); display: flex; flex-direction: column;
+  background: var(--elevated); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-modal);
+  animation: var(--kf-dialog-in) var(--d-modal-in) var(--ease);
+}
+.dialog[data-state='closed'] { animation: var(--kf-dialog-out) var(--d-modal-out) var(--ease-exit); }
+.dialog:focus-visible { outline: none; }
+.wide { width: 820px; }
+.medium { width: 600px; }
+.head { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--border); flex: none; }
+.title:focus, .title:focus-visible { outline: none; }
+.title { margin: 0; flex: 1; font-size: var(--fs-title); line-height: var(--lh-title); font-weight: 600; }
+.body { padding: var(--sp-6); overflow: auto; min-height: 0; display: flex; flex-direction: column; gap: var(--sp-5); }
+.foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-3); padding: var(--sp-4) var(--sp-6); border-top: 1px solid var(--border); flex: none; }
+.footStart { margin-right: auto; display: flex; align-items: center; gap: var(--sp-3); }
+.desc { margin: 0; color: var(--text); line-height: 1.55; }
+/* A confirm opened from a dialog renders inside it: it dims only that dialog (one overlay). */
+.layer { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; }
+.layer > * { pointer-events: auto; }
+.layerOverlay { position: absolute; border-radius: inherit; z-index: 0; }
+.layerDialog { position: absolute; z-index: 1; width: min(420px, calc(100% - 48px)); max-height: calc(100% - 48px); box-shadow: var(--shadow-pop); }

@@ -1,0 +1,144 @@
+/* Design tokens (REVIEW.md §2). Light is the default; dark applies for
+   data-theme="dark", or for the OS dark scheme unless data-theme="light". */
+:root {
+  color-scheme: light;
+  /* surfaces */
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --sunken: #eef2ef;
+  --elevated: #ffffff;
+  --hover: rgba(16, 40, 28, 0.05);
+  --pressed: rgba(16, 40, 28, 0.09);
+  --overlay: rgba(12, 24, 18, 0.36);
+  --shadow-pop: 0 8px 24px rgba(16, 40, 28, 0.14), 0 1px 3px rgba(16, 40, 28, 0.08);
+  --shadow-modal: 0 16px 48px rgba(16, 40, 28, 0.2), 0 2px 6px rgba(16, 40, 28, 0.08);
+  /* borders */
+  --border: #dde4df;
+  --control-border: #c9d2cc;
+  --control-border-strong: #7f8c85;
+  /* text */
+  --text: #15201a;
+  --text-2: #4a5750;
+  --text-3: #66736b;
+  /* accent */
+  --accent: #12804f;
+  --accent-hover: #0d6b41;
+  --accent-active: #0a5735;
+  --accent-subtle: #e3f3ea;
+  --accent-text: #0f7a49;
+  --on-accent: #ffffff;
+  --focus: #128a50;
+  --selection: rgba(18, 128, 79, 0.18);
+  --mark: rgba(255, 196, 0, 0.35);
+  --mark-current: #ffb020;
+  --mark-current-outline: #a35200;
+  /* status */
+  --s-info: #536170;
+  --s-2xx: #13773e;
+  --s-3xx: #1d5fd1;
+  --s-4xx: #a35200;
+  --s-5xx: #c42b31;
+  --danger: #c42b31;
+  --danger-hover: #a8232a;
+  --on-danger: #ffffff;
+  --warn: #a35200;
+  /* methods */
+  --m-get: #0b7285;
+  --m-post: #a35200;
+  --m-put: #1d5fd1;
+  --m-patch: #7139d6;
+  --m-delete: #c42b31;
+  --m-head: #a3218f;
+  --m-options: #536170;
+  --m-other: #536170;
+  /* syntax */
+  --syn-key: #7139d6;
+  --syn-string: #13773e;
+  --syn-number: #1d5fd1;
+  --syn-bool: #a35200;
+  --syn-null: #a3218f;
+  --syn-punct: #4a5750;
+  --syn-comment: #66736b;
+  --syn-keyword: #a3218f;
+  --syn-tag: #0b7285;
+  --syn-attr: #a35200;
+  --syn-var: #0b7285;
+  --syn-var-bg: rgba(11, 114, 133, 0.1);
+  /* toast */
+  --toast-bg: #1b2620;
+  --toast-fg: #ffffff;
+  --toast-err-bg: #c42b31;
+  --toast-err-fg: #ffffff;
+  /* preview checkerboard */
+  --checker: #eef2ef;
+
+  /* type */
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --fs-caps: 11px; --lh-caps: 16px;
+  --fs-sm: 12px; --lh-sm: 18px;
+  --fs-base: 13px; --lh-base: 20px;
+  --fs-title: 14px; --lh-title: 20px;
+  --fs-lg: 16px; --lh-lg: 24px;
+  --fs-code: 12.5px; --lh-code: 20px;
+
+  /* spacing (4 px base) */
+  --sp-0: 2px; --sp-1: 4px; --sp-2: 6px; --sp-3: 8px; --sp-4: 12px; --sp-5: 16px; --sp-6: 20px; --sp-7: 24px; --sp-8: 32px;
+
+  /* radii */
+  --r-xs: 4px; --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-pill: 999px;
+
+  /* control heights */
+  --h-sm: 24px; --h-md: 28px; --h-lg: 32px;
+  --h-topbar: 44px; --h-tabstrip: 36px; --h-subtabs: 36px; --h-status: 40px; --h-toolbar: 40px;
+
+  /* motion (REVIEW.md §3) */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --d-hover: 100ms;
+  --d-pop-in: 140ms; --d-pop-out: 100ms;
+  --d-modal-in: 180ms; --d-modal-out: 120ms;
+  --d-toast-in: 180ms; --d-toast-out: 140ms;
+  --d-indicator: 160ms;
+  --d-collapse: 180ms;
+  --d-theme: 150ms;
+  --d-send: 120ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0f1412; --surface: #151b18; --sunken: #121815; --elevated: #1c2420;
+    --hover: rgba(220, 255, 235, 0.05); --pressed: rgba(220, 255, 235, 0.09); --overlay: rgba(0, 0, 0, 0.55);
+    --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5); --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --border: #26302b; --control-border: #3a4740; --control-border-strong: #6a7871;
+    --text: #e3ebe6; --text-2: #a3b1a9; --text-3: #83918a;
+    --accent: #3ecf8a; --accent-hover: #5bdc9e; --accent-active: #2fb877; --accent-subtle: #173a28; --accent-text: #4fdc96; --on-accent: #06140d;
+    --focus: #4fdc96; --selection: rgba(62, 207, 138, 0.22);
+    --mark: rgba(255, 196, 0, 0.28); --mark-current: #ffb020; --mark-current-outline: #ffd27a;
+    --s-info: #9aa8b6; --s-2xx: #4ad48a; --s-3xx: #6aa8ff; --s-4xx: #f2b347; --s-5xx: #ff7a7a; --danger: #ff7a7a; --danger-hover: #ff9494; --on-danger: #1f0607; --warn: #f2b347;
+    --m-get: #3fc6e0; --m-post: #f2b347; --m-put: #6aa8ff; --m-patch: #b493ff; --m-delete: #ff7a7a; --m-head: #f07ad8; --m-options: #9aa8b6; --m-other: #9aa8b6;
+    --syn-key: #b493ff; --syn-string: #7fdba6; --syn-number: #6aa8ff; --syn-bool: #f2b347; --syn-null: #f07ad8; --syn-punct: #a3b1a9;
+    --syn-comment: #83918a; --syn-keyword: #f07ad8; --syn-tag: #3fc6e0; --syn-attr: #f2b347; --syn-var: #3fc6e0; --syn-var-bg: rgba(63, 198, 224, 0.12);
+    --toast-bg: #26322c; --toast-fg: #e3ebe6; --toast-err-bg: #5a1d20; --toast-err-fg: #ffe3e3;
+    --checker: #1c2420;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1412; --surface: #151b18; --sunken: #121815; --elevated: #1c2420;
+  --hover: rgba(220, 255, 235, 0.05); --pressed: rgba(220, 255, 235, 0.09); --overlay: rgba(0, 0, 0, 0.55);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5); --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --border: #26302b; --control-border: #3a4740; --control-border-strong: #6a7871;
+  --text: #e3ebe6; --text-2: #a3b1a9; --text-3: #83918a;
+  --accent: #3ecf8a; --accent-hover: #5bdc9e; --accent-active: #2fb877; --accent-subtle: #173a28; --accent-text: #4fdc96; --on-accent: #06140d;
+  --focus: #4fdc96; --selection: rgba(62, 207, 138, 0.22);
+  --mark: rgba(255, 196, 0, 0.28); --mark-current: #ffb020; --mark-current-outline: #ffd27a;
+  --s-info: #9aa8b6; --s-2xx: #4ad48a; --s-3xx: #6aa8ff; --s-4xx: #f2b347; --s-5xx: #ff7a7a; --danger: #ff7a7a; --danger-hover: #ff9494; --on-danger: #1f0607; --warn: #f2b347;
+  --m-get: #3fc6e0; --m-post: #f2b347; --m-put: #6aa8ff; --m-patch: #b493ff; --m-delete: #ff7a7a; --m-head: #f07ad8; --m-options: #9aa8b6; --m-other: #9aa8b6;
+  --syn-key: #b493ff; --syn-string: #7fdba6; --syn-number: #6aa8ff; --syn-bool: #f2b347; --syn-null: #f07ad8; --syn-punct: #a3b1a9;
+  --syn-comment: #83918a; --syn-keyword: #f07ad8; --syn-tag: #3fc6e0; --syn-attr: #f2b347; --syn-var: #3fc6e0; --syn-var-bg: rgba(63, 198, 224, 0.12);
+  --toast-bg: #26322c; --toast-fg: #e3ebe6; --toast-err-bg: #5a1d20; --toast-err-fg: #ffe3e3;
+  --checker: #1c2420;
+}

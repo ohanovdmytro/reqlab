@@ -1,0 +1,26 @@
+name: reqlab
+
+services:
+  reqlab:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Loopback only: nothing outside this machine can reach the proxy.
+      # Both families, because macOS resolves reqlab.localhost to ::1 first.
+      - "127.0.0.1:${REQLAB_PORT:-80}:5050"
+      - "[::1]:${REQLAB_PORT:-80}:5050"
+    volumes:
+      # SQLite database lives in ./data/reqlab.db on the host (easy to back up).
+      - ./data:/data
+    environment:
+      # Requests to localhost/127.0.0.1/::1/0.0.0.0 go to the Docker host instead
+      # of the container itself (the Host header keeps the original value).
+      REQLAB_LOCALHOST_ALIAS: host.docker.internal
+      REQLAB_HOSTS: reqlab.localhost,reqlab.local
+    extra_hosts:
+      # Makes host.docker.internal resolve on Linux engines too.
+      - "host.docker.internal:host-gateway"
+    labels:
+      # OrbStack: serve this container at https://reqlab.local. Ignored elsewhere.
+      dev.orbstack.domains: reqlab.local
+      dev.orbstack.http-port: "5050"

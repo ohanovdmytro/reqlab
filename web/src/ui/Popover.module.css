@@ -1,0 +1,7 @@
+.content {
+  z-index: 300; min-width: 220px; max-width: min(520px, calc(100vw - 16px)); padding: var(--sp-4); background: var(--elevated);
+  border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-pop);
+  transform-origin: var(--radix-popover-content-transform-origin); animation: var(--kf-pop-in) var(--d-pop-in) var(--ease);
+}
+.content[data-state='closed'] { animation: var(--kf-pop-out) var(--d-pop-out) var(--ease-exit); }
+.content:focus-visible { outline: none; }

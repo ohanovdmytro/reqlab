@@ -1,0 +1,19 @@
+{
+  "name": "reqlab",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local Postman-style HTTP client",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/scripts/dev.ts",
+    "build": "npm --prefix web run build",
+    "start": "node --disable-warning=ExperimentalWarning server/src/index.ts",
+    "test": "node server/scripts/each.ts test",
+    "typecheck": "node server/scripts/each.ts typecheck",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

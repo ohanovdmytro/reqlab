@@ -1,0 +1,6 @@
+.pane { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--surface); }
+/* Fixed 2 px slot under the status line: the bar appears without moving anything. */
+.barSlot { height: 2px; flex: none; margin-top: -2px; position: relative; z-index: 1; }
+.content { flex: 1; min-height: 0; display: flex; flex-direction: column; transition: opacity var(--d-hover) var(--ease); }
+.dimmed { opacity: 0.5; pointer-events: none; }
+.panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }

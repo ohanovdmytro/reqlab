@@ -1,0 +1,3 @@
+.timeout { display: flex; align-items: center; gap: var(--sp-3); }
+.num { width: 140px; }
+.unit { color: var(--text-2); }

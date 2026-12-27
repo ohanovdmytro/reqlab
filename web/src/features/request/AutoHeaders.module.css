@@ -1,0 +1,8 @@
+.box { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--sunken); padding: var(--sp-1) 0; font: var(--fs-sm) / var(--lh-sm) var(--font-mono); }
+.row { display: grid; grid-template-columns: 24px max-content minmax(0, 1fr) max-content 170px; align-items: center; gap: var(--sp-3); min-height: var(--h-md); padding: 0 var(--sp-3); }
+.chk { display: flex; }
+.key { color: var(--text-2); }
+.value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.src { font: 500 11px / 16px var(--font-ui); color: var(--text-2); border: 1px solid var(--border); background: var(--surface); border-radius: var(--r-xs); padding: 0 var(--sp-2); }
+.why { color: var(--text-3); font: var(--fs-sm) var(--font-ui); white-space: nowrap; }
+.struck .key, .struck .value { text-decoration: line-through; color: var(--text-3); }

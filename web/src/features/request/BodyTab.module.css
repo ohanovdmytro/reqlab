@@ -1,0 +1,13 @@
+/* One fixed-height toolbar; nothing in it moves while typing (finding 14). */
+.toolbar { display: flex; align-items: center; gap: var(--sp-3); height: var(--h-sm); flex: none; min-width: 0; }
+.grow { flex: 1; min-width: 0; }
+.valid { display: inline-flex; align-items: center; gap: var(--sp-1); min-width: 0; max-width: 360px; font-size: var(--fs-sm); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.valid svg { width: 14px; height: 14px; flex: none; }
+.ok { color: var(--s-2xx); }
+.bad { color: var(--danger); }
+.validText { overflow: hidden; text-overflow: ellipsis; }
+.editorArea { flex: 1; min-height: 100px; display: flex; flex-direction: column; }
+.footer { flex: none; margin: 0; color: var(--text-2); font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.gql { flex: 1; min-height: 132px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--sp-4); }
+.gqlCol { display: flex; flex-direction: column; min-height: 0; min-width: 0; gap: var(--sp-2); }
+.gqlHead { display: flex; align-items: center; gap: var(--sp-3); height: var(--h-sm); flex: none; }

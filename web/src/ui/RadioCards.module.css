@@ -1,0 +1,19 @@
+.group { display: flex; flex-direction: column; gap: var(--sp-3); }
+.card {
+  display: flex; gap: var(--sp-3); align-items: flex-start; width: 100%; padding: var(--sp-3) var(--sp-4); text-align: left;
+  border: 1px solid var(--border); border-radius: var(--r-md); background: transparent; color: var(--text);
+  transition: border-color var(--d-hover) var(--ease), background-color var(--d-hover) var(--ease);
+}
+.card:hover { background: var(--hover); border-color: var(--control-border-strong); }
+.on, .on:hover { border-color: var(--accent); background: var(--accent-subtle); }
+/* 16 px ring; the checked state fills a 6 px accent dot (line-height aligned with the title). */
+.dot {
+  flex: none; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 1px solid var(--control-border-strong); background: var(--surface);
+  display: grid; place-items: center; transition: border-color var(--d-hover) var(--ease);
+}
+.dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--on-accent); opacity: 0; transition: opacity var(--d-hover) var(--ease); }
+.on .dot { border-color: var(--accent); background: var(--accent); }
+.on .dot::after { opacity: 1; }
+.body { display: flex; flex-direction: column; min-width: 0; }
+.title { font-weight: 600; }
+.desc { color: var(--text-2); font-size: var(--fs-sm); line-height: var(--lh-sm); }

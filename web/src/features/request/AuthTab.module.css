@@ -1,0 +1,2 @@
+.pw { display: flex; gap: var(--sp-2); }
+.pw > input { flex: 1; min-width: 0; }
